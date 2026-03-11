@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskFlow — Personal Task Manager" />
+  <title>TaskFlow · Sign In</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Aurora Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+
+  <main class="auth-page" role="main">
+
+    <!-- ── Left Decorative Panel ──────────────────────── -->
+    <aside class="auth-deco" aria-hidden="true">
+      <div class="deco-brand">
+        <div class="deco-logo">✦</div>
+        <span class="deco-name">TaskFlow</span>
+      </div>
+
+      <div class="deco-copy">
+        <h1 class="deco-headline">
+          Organize.<br>
+          <span>Focus.</span><br>
+          Deliver.
+        </h1>
+        <p class="deco-desc">
+          A clean, powerful workspace to manage everything you need to do — from quick notes to complex projects.
+        </p>
+        <div class="deco-features">
+          <div class="deco-feat">
+            <div class="deco-feat-dot" style="background:var(--ink-2)"></div>
+            Secure JWT authentication with auto token refresh
+          </div>
+          <div class="deco-feat">
+            <div class="deco-feat-dot" style="background:var(--aurora)"></div>
+            Smart filters by status, priority & due date
+          </div>
+          <div class="deco-feat">
+            <div class="deco-feat-dot" style="background:var(--sun)"></div>
+            Real-time stats dashboard at a glance
+          </div>
+        </div>
+      </div>
+
+      <div class="deco-tag">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Vanilla JS</span>
+      </div>
+    </aside>
+
+    <!-- ── Right Form Panel ────────────────────────────── -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+
+        <!-- Tabs -->
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button class="auth-tab active" id="tab-login"
+            role="tab" aria-selected="true" aria-controls="form-login"
+            onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" id="tab-register"
+            role="tab" aria-selected="false" aria-controls="form-register"
+            onclick="switchTab('register')">Create Account</button>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert" id="auth-alert" role="alert" aria-live="polite">
+          <span class="alert-icon"></span>
+          <span id="alert-text"></span>
+        </div>
+
+        <!-- ── Login ─────────────────────────────────── -->
+        <form class="auth-form active" id="form-login" novalidate>
+          <div class="form-eyebrow">Welcome back</div>
+          <h2 class="form-title">Sign in to your workspace</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <div class="input-wrap">
+              <input class="form-input" type="email" id="login-email"
+                placeholder="you@example.com"
+                autocomplete="email" required />
+              <span class="input-icon" aria-hidden="true">@</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-wrap">
+              <input class="form-input" type="password" id="login-password"
+                placeholder="Your password"
+                autocomplete="current-password" required />
+              <span class="input-icon" aria-hidden="true">∗</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit" id="btn-login">
+            Sign In →
+          </button>
+        </form>
+
+        <!-- ── Register ───────────────────────────────── -->
+        <form class="auth-form" id="form-register" novalidate>
+          <div class="form-eyebrow">Get started</div>
+          <h2 class="form-title">Create your account</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-username">Username</label>
+            <div class="input-wrap">
+              <input class="form-input" type="text" id="reg-username"
+                placeholder="Choose a username"
+                autocomplete="username" minlength="3" maxlength="30" required />
+              <span class="input-icon" aria-hidden="true">#</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email</label>
+            <div class="input-wrap">
+              <input class="form-input" type="email" id="reg-email"
+                placeholder="you@example.com"
+                autocomplete="email" required />
+              <span class="input-icon" aria-hidden="true">@</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password</label>
+            <div class="input-wrap">
+              <input class="form-input" type="password" id="reg-password"
+                placeholder="Min. 6 characters"
+                autocomplete="new-password" minlength="6" required />
+              <span class="input-icon" aria-hidden="true">∗</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <div class="input-wrap">
+              <input class="form-input" type="password" id="reg-confirm"
+                placeholder="Repeat your password"
+                autocomplete="new-password" required />
+              <span class="input-icon" aria-hidden="true">✓</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit" id="btn-register">
+            Create Account →
+          </button>
+        </form>
+
+      </div><!-- /.auth-card -->
+    </div><!-- /.auth-form-panel -->
+
+  </main>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

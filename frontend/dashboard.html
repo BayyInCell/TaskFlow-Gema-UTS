@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow · Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- Aurora Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+
+  <div class="dashboard-page">
+
+    <!-- ── Topbar ──────────────────────────────────────── -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="topbar-logo" aria-hidden="true">✦</div>
+        <span class="topbar-name">TaskFlow</span>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="user-av" id="user-av">U</div>
+          <span class="user-nm" id="user-nm">User</span>
+        </div>
+        <button class="btn-logout" id="btn-logout" aria-label="Sign out">
+          <span aria-hidden="true">⎋</span> Sign Out
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Main ────────────────────────────────────────── -->
+    <main class="main">
+
+      <!-- Page Header -->
+      <div class="page-head">
+        <div class="page-head-left">
+          <div class="page-eyebrow">Your workspace</div>
+          <h1 class="page-title" id="page-title">
+            My <strong>Tasks</strong>
+          </h1>
+        </div>
+        <button class="btn-add" id="btn-add" aria-label="Create new task">
+          <span class="btn-add-icon" aria-hidden="true">+</span>
+          New Task
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats" role="region" aria-label="Statistics">
+        <div class="stat stat-all">
+          <div class="stat-pill">📋 Total</div>
+          <div class="stat-num" id="s-total">0</div>
+          <div class="stat-lbl">All tasks</div>
+        </div>
+        <div class="stat stat-pend">
+          <div class="stat-pill">⏳ Pending</div>
+          <div class="stat-num" id="s-pend">0</div>
+          <div class="stat-lbl">Waiting to start</div>
+        </div>
+        <div class="stat stat-prog">
+          <div class="stat-pill">⚡ Active</div>
+          <div class="stat-num" id="s-prog">0</div>
+          <div class="stat-lbl">In progress</div>
+        </div>
+        <div class="stat stat-done">
+          <div class="stat-pill">✅ Done</div>
+          <div class="stat-num" id="s-done">0</div>
+          <div class="stat-lbl">Completed</div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-ico" aria-hidden="true">⌕</span>
+          <input type="search" class="search-input" id="search-input"
+            placeholder="Search tasks by title or description…"
+            aria-label="Search tasks" />
+        </div>
+        <select class="filter-sel" id="f-status" aria-label="Filter by status">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select class="filter-sel" id="f-priority" aria-label="Filter by priority">
+          <option value="">All Priority</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+
+      <!-- Task Grid -->
+      <div class="tasks-grid" id="tasks-grid" role="list">
+        <!-- Skeleton state -->
+        <div class="skel-card" aria-hidden="true">
+          <div class="skel" style="height:16px;width:60%"></div>
+          <div class="skel" style="height:12px;width:88%"></div>
+          <div class="skel" style="height:12px;width:72%"></div>
+          <div style="display:flex;gap:7px;margin-top:2px">
+            <div class="skel" style="height:20px;width:68px;border-radius:99px"></div>
+            <div class="skel" style="height:20px;width:52px;border-radius:99px"></div>
+          </div>
+        </div>
+        <div class="skel-card" aria-hidden="true">
+          <div class="skel" style="height:16px;width:75%"></div>
+          <div class="skel" style="height:12px;width:92%"></div>
+          <div style="display:flex;gap:7px;margin-top:2px">
+            <div class="skel" style="height:20px;width:78px;border-radius:99px"></div>
+            <div class="skel" style="height:20px;width:58px;border-radius:99px"></div>
+          </div>
+        </div>
+        <div class="skel-card" aria-hidden="true">
+          <div class="skel" style="height:16px;width:50%"></div>
+          <div class="skel" style="height:12px;width:83%"></div>
+          <div class="skel" style="height:12px;width:66%"></div>
+          <div style="display:flex;gap:7px;margin-top:2px">
+            <div class="skel" style="height:20px;width:62px;border-radius:99px"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MODAL — Create / Edit Task
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-task"
+    role="dialog" aria-modal="true" aria-labelledby="modal-ttl-txt">
+    <div class="modal">
+      <div class="modal-strip"></div>
+      <div class="modal-body">
+
+        <div class="modal-head">
+          <div class="modal-ttl">
+            <div class="modal-ttl-icon" id="modal-icon" aria-hidden="true">📝</div>
+            <span class="modal-ttl-text" id="modal-ttl-txt">New Task</span>
+          </div>
+          <button class="btn-modal-close" id="btn-close-modal" aria-label="Close">✕</button>
+        </div>
+
+        <form id="task-form" novalidate>
+          <input type="hidden" id="task-id" />
+
+          <div class="f-group">
+            <label class="f-label" for="t-title">Title <span style="color:var(--rose);font-weight:300">*</span></label>
+            <input class="f-input" type="text" id="t-title"
+              placeholder="What needs to be done?" maxlength="100" required />
+            <div class="char-c" id="cc-title">0 / 100</div>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="t-desc">Description</label>
+            <textarea class="f-textarea" id="t-desc"
+              placeholder="Add context or details… (optional)"
+              maxlength="500"></textarea>
+            <div class="char-c" id="cc-desc">0 / 500</div>
+          </div>
+
+          <div class="f-row">
+            <div class="f-group">
+              <label class="f-label" for="t-status">Status</label>
+              <select class="f-select" id="t-status">
+                <option value="pending">⏳ Pending</option>
+                <option value="in-progress">⚡ In Progress</option>
+                <option value="completed">✅ Completed</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="t-priority">Priority</label>
+              <select class="f-select" id="t-priority">
+                <option value="low">🟢 Low</option>
+                <option value="medium" selected>🟡 Medium</option>
+                <option value="high">🔴 High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="t-due">
+              Due Date <span style="color:var(--t3);text-transform:none;font-weight:400;letter-spacing:0"> — optional</span>
+            </label>
+            <input class="f-input" type="date" id="t-due" />
+          </div>
+
+          <div class="modal-foot">
+            <button type="button" class="btn-cancel-m" id="btn-cancel-task">Cancel</button>
+            <button type="submit" class="btn-save-m" id="btn-save-task">
+              <span aria-hidden="true">↗</span> Save Task
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MODAL — Delete Confirm
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-delete"
+    role="dialog" aria-modal="true" aria-labelledby="del-ttl">
+    <div class="modal modal-confirm">
+      <div class="modal-strip" style="background:linear-gradient(90deg,var(--rose),var(--sun))"></div>
+      <div class="confirm-body">
+        <div class="confirm-ring" aria-hidden="true">🗑</div>
+        <h3 id="del-ttl">Delete this task?</h3>
+        <p>This is permanent and cannot be undone. The task will be removed from your workspace.</p>
+        <div class="confirm-btns">
+          <button class="btn-cancel-m" id="btn-cancel-del">Keep It</button>
+          <button class="btn-del-confirm" id="btn-do-delete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
